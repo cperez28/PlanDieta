@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calendario de Dieta – Pink Pastel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-50:#fff7fb; --pink-100:#ffe9f4; --pink-200:#ffd6ea; --pink-300:#ffbfdc; --pink-400:#ffa1ca;
+      --pink-500:#ff86b8; --rose-200:#ffd9e6; --rose-300:#ffc2d6; --rose-400:#ff9fc1; --rose-500:#ff83b1;
+      --deep:#f15e9c; --mint:#d9fff0; --lav:#efe7ff; --text:#5e4253; --muted:#8b6c7c; --ok:#61c48b; --warn:#ffb86c;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(180deg,var(--pink-50),var(--rose-200));color:var(--text);}
+    body{font-family:'Quicksand', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{
+      background: radial-gradient(1200px 400px at 10% -10%, var(--rose-300), transparent),
+                  radial-gradient(1000px 500px at 90% -20%, var(--lav), transparent),
+                  linear-gradient(135deg,var(--pink-100),var(--rose-200));
+      border-bottom: 3px dashed #f8cfe0;
+      border-radius: 0 0 28px 28px;
+      padding: 36px 24px 24px;
+      position: relative;
+      overflow:hidden;
+    }
+    header .title{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .badge{background:var(--pink-300);color:white;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.6px}
+    h1{font-family:'Playfair Display', serif;font-size:clamp(28px,5vw,44px);margin:4px 0 6px;color:#4d2f3f}
+    .subtitle{color:var(--muted);font-weight:600}
+    .rings::before,.rings::after{content:"";position:absolute;border-radius:50%;opacity:.25;filter:blur(2px)}
+    .rings::before{width:220px;height:220px;border:22px solid var(--rose-300);right:-60px;top:-60px}
+    .rings::after{width:280px;height:280px;border:26px solid var(--pink-200);left:-80px;top:-80px}
+
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+    .chip{background:white;border:1px solid #f5cfe0;color:#844e65;padding:8px 12px;border-radius:999px;font-weight:700;cursor:default}
+
+    .week-grid{display:grid;gap:16px;margin-top:18px;grid-template-columns:repeat(1,1fr)}
+    @media(min-width:720px){.week-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.week-grid{grid-template-columns:repeat(3,1fr)}}
+
+    .card{
+      background:linear-gradient(180deg,#ffffffcc,#fffffffa);
+      border:1px solid #f7d5e4;
+      border-radius:20px; padding:16px; box-shadow:0 10px 24px rgba(255,133,184,.18);
+      backdrop-filter: blur(2px);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover{transform:translateY(-3px); box-shadow:0 14px 30px rgba(241,94,156,.22)}
+    .day-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .day-head h3{margin:0;font-size:18px}
+    .pill{background:var(--lav);color:#6a4a78;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .meals{display:grid;gap:10px;margin-top:8px}
+    .meal{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;background:var(--pink-100);border:1px dashed #ffcfe0;padding:10px;border-radius:14px}
+    .meal label{font-weight:700}
+    .meal small{display:block;color:#84586a}
+    .check{appearance:none;width:22px;height:22px;border:2px solid var(--rose-400);border-radius:6px;cursor:pointer;position:relative;outline:none;background:white}
+    .check:checked{background:var(--rose-400);border-color:var(--rose-400)}
+    .check:checked::after{content:"✓";position:absolute;color:white;font-weight:900;left:4px;top:-1px}
+
+    .progress{
+      margin:20px 0 0; height:10px; background:#ffe6f1; border-radius:999px; overflow:hidden; border:1px solid #ffd3e5
+    }
+    .bar{height:100%; width:0%; background:linear-gradient(90deg,var(--rose-400),var(--deep)); transition:width .4s ease}
+    .progress-caption{display:flex;justify-content:space-between;font-size:12px;color:#7b5b6d;margin-top:6px}
+
+    .motivation{
+      margin-top:20px; background:linear-gradient(135deg,var(--mint),#fffafc); border:1px solid #c9f3e4; border-radius:16px; padding:12px; display:flex; gap:10px; align-items:center
+    }
+    .motivation b{color:#2b6a56}
+
+    .footer-note{margin:28px 0 16px; color:#7b5b6d; text-align:center}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    button{
+      background:var(--rose-400); border:none; color:white; font-weight:800; letter-spacing:.4px; padding:10px 14px; border-radius:12px; cursor:pointer; box-shadow:0 6px 14px rgba(255,159,193,.35)
+    }
+    button.secondary{background:white;color:#a2547b;border:2px solid #f6cde0}
+  </style>
+</head>
+<body>
+  <header class="rings">
+    <div class="container">
+      <div class="title">
+        <span class="badge">PLAN FEMENINO</span>
+        <h1>Calendario Semanal de Dieta </h1>
+      </div>
+      <div class="subtitle">1,200–1,300 kcal / día · Proteína alta · Cero calorías líquidas · Pasos cortos, resultados lindos ✨</div>
+      <div class="toolbar">
+        <span class="chip">🌸 Objetivo: bienestar y constancia</span>
+        <span class="chip">💦 Agua: 8 vasos / día</span>
+        <span class="chip">🚶‍♀️ Caminar: 10–15 min tras cada comida</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="week" class="week-grid"></section>
+
+    <div class="motivation" id="motivation">
+      <span>💖</span>
+      <div>
+        <b id="quote"></b>
+        <div style="font-size:12px;color:#567267">— Tu yo del futuro te lo agradece</div>
+      </div>
+    </div>
+
+    <p class="footer-note">Las semanas 2, 3 y 4 repiten esta estructura cambiando proteínas (pollo, pavo, pescado, atún, huevos), vegetales (espinaca, calabacín, brócoli, pepino, lechuga, champiñones, pimientos) y carbos (quinoa, camote, avena, pan integral, garbanzos). 💗</p>
+    <div class="actions">
+      <button id="reset">Reiniciar semana</button>
+      <button class="secondary" id="export">Exportar progreso</button>
+    </div>
+  </main>
+
+  <script>
+    const DATA = [
+      { dia: 1, items: {
+        Desayuno: "Claras + espinaca + champiñones, ½ aguacate, café sin azúcar",
+        "Snack Mañana": "Manzana + 10 almendras",
+        Almuerzo: "Pollo a la plancha + ensalada verde + ½ taza quinoa",
+        "Snack Tarde": "Yogurt griego + canela",
+        Cena: "2 huevos + 3 claras con brócoli y calabacín"
+      }},
+      { dia: 2, items: {
+        Desayuno: "½ taza avena + canela + frutos rojos + 1 huevo duro",
+        "Snack Mañana": "Pera + 5 nueces",
+        Almuerzo: "Pescado blanco al vapor + ensalada lechuga y tomate + ½ camote",
+        "Snack Tarde": "Yogurt griego + 5 almendras",
+        Cena: "Tortilla de claras con espinaca y champiñones"
+      }},
+      { dia: 3, items: {
+        Desayuno: "Smoothie espinaca + ½ plátano + proteína + agua",
+        "Snack Mañana": "Manzana + 1 cda mantequilla de maní",
+        Almuerzo: "Pollo al horno + ensalada pepino y zanahoria + ½ taza quinoa",
+        "Snack Tarde": "Yogurt griego + frutos rojos",
+        Cena: "Omelette 2 huevos + 2 claras + calabacín"
+      }},
+      { dia: 4, items: {
+        Desayuno: "Claras + pimientos + tomate, ½ aguacate, café sin azúcar",
+        "Snack Mañana": "Pera + 10 almendras",
+        Almuerzo: "Pavo a la plancha + ensalada mixta + ½ camote",
+        "Snack Tarde": "Yogurt griego + canela",
+        Cena: "Huevos revueltos con brócoli y espinaca"
+      }},
+      { dia: 5, items: {
+        Desayuno: "½ taza avena + frutos rojos + canela",
+        "Snack Mañana": "Manzana + 5 nueces",
+        Almuerzo: "Pescado a la plancha + ensalada verde + ½ taza quinoa",
+        "Snack Tarde": "Yogurt griego",
+        Cena: "Tortilla de claras con espinaca"
+      }},
+      { dia: 6, items: {
+        Desayuno: "Smoothie espinaca + frutos rojos + proteína",
+        "Snack Mañana": "Pera + 1 cda mantequilla de maní",
+        Almuerzo: "Pollo al horno + ensalada pepino y zanahoria + ½ camote",
+        "Snack Tarde": "Yogurt griego + canela",
+        Cena: "Omelette 2 huevos + calabacín"
+      }},
+      { dia: 7, items: {
+        Desayuno: "Claras + champiñones + tomate, ½ aguacate, café",
+        "Snack Mañana": "Manzana + 10 almendras",
+        Almuerzo: "Pescado blanco al vapor + ensalada verde + ½ taza quinoa",
+        "Snack Tarde": "Yogurt griego",
+        Cena: "Huevos revueltos con brócoli"
+      }},
+    ];
+
+    const WEEK_KEY = 'diet-week-v1';
+    const state = JSON.parse(localStorage.getItem(WEEK_KEY) || '{}');
+
+    const weekEl = document.getElementById('week');
+
+    function mealId(day, label){
+      return `d${day}-${label}`.replace(/\s+/g,'-').toLowerCase();
+    }
+
+    function render(){
+      weekEl.innerHTML = '';
+      DATA.forEach(({dia, items}) =>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        const doneCount = Object.keys(items).filter(k => state[mealId(dia,k)]).length;
+        const total = Object.keys(items).length;
+        card.innerHTML = `
+          <div class="day-head">
+            <h3>✨ Día ${dia}</h3>
+            <span class="pill">${doneCount}/${total} listo</span>
+          </div>
+          <div class="meals"></div>
+          <div class="progress"><div class="bar" style="width:${(doneCount/total)*100}%"></div></div>
+          <div class="progress-caption"><span>Progreso del día</span><span>${Math.round((doneCount/total)*100)}%</span></div>
+        `;
+        const mealsEl = card.querySelector('.meals');
+        Object.entries(items).forEach(([label, text])=>{
+          const wrap = document.createElement('div');
+          wrap.className = 'meal';
+          const id = mealId(dia,label);
+          wrap.innerHTML = `
+            <input id="${id}" type="checkbox" class="check" ${state[id]?'checked':''} />
+            <div>
+              <label for="${id}">${label}</label>
+              <small>${text}</small>
+            </div>
+          `;
+          const checkbox = wrap.querySelector('input');
+          checkbox.addEventListener('change', () => {
+            state[id] = checkbox.checked;
+            localStorage.setItem(WEEK_KEY, JSON.stringify(state));
+            render();
+          });
+          mealsEl.appendChild(wrap);
+        });
+        weekEl.appendChild(card);
+      });
+    }
+
+    render();
+
+    // Motivational rotating quotes
+    const quotes = [
+      'Hoy cuidas tu cuerpo, mañana tu cuerpo cuida de ti 💞',
+      'Pequeños pasos, grandes cambios ✨',
+      'Cada comida es una oportunidad de amor propio 🌷',
+      'Constancia sobre perfección 🌸',
+      'Respira, hidrátate, avanza. Tú puedes. 💗'
+    ];
+    const q = document.getElementById('quote');
+    let qi = Math.floor(Math.random()*quotes.length);
+    function rotate(){ q.textContent = quotes[qi++ % quotes.length]; }
+    rotate(); setInterval(rotate, 6000);
+
+    // Reset & export
+    document.getElementById('reset').onclick = () => {
+      if(confirm('¿Reiniciar tu progreso de la semana?')){
+        localStorage.removeItem(WEEK_KEY);
+        Object.keys(state).forEach(k=>delete state[k]);
+        render();
+      }
+    };
+    document.getElementById('export').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'progreso_dieta_semana.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+  </script>
+</body>
+</html>
